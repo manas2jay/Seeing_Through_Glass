@@ -1,0 +1,28 @@
+# data & outputs: never in git
+data/
+checkpoints/
+outputs/
+runs/
+wandb/
+mlruns/
+*.pt
+*.pth
+*.ckpt
+
+# environments
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+# machine-specific
+.env
+.DS_Store
+Thumbs.db
+
+# PyCharm: keep per-machine settings out
+.idea/workspace.xml
+.idea/misc.xml
+.idea/*.iml
+.idea/shelf/

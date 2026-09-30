@@ -1,0 +1,6 @@
+import os
+from pathlib import Path
+from dotenv import load_dotenv
+load_dotenv()
+DATA_DIR = Path(os.environ["DATA_DIR"])
+print(DATA_DIR)
