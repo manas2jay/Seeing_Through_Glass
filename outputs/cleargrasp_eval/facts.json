@@ -1,0 +1,66 @@
+{
+  "n_images": 1226,
+  "n_with_glass": 1226,
+  "glass_worse_than_opaque_frac": 0.7202283849918434,
+  "absrel_ratio_glass_over_opaque_median": 1.670410751313296,
+  "conf_lower_on_glass_frac": 0.8107667210440457,
+  "ause_glass_gt_opaque_frac": 0.7903752039151712,
+  "corr_conf_glass_vs_absrel_glass": -0.2989989874296171,
+  "absrel_glass_median": 0.04722894746966387,
+  "absrel_opaque_median": 0.026596698637437924,
+  "median_seconds": 0.724,
+  "worst_glass": [
+    {
+      "image": "synthetic-val/cup-with-waves-val/000000024",
+      "absrel_glass": 0.7197,
+      "absrel_opaque": 0.0332
+    },
+    {
+      "image": "synthetic-test/star-bath-bomb-test/000000043",
+      "absrel_glass": 0.6623,
+      "absrel_opaque": 0.022
+    },
+    {
+      "image": "synthetic-test/tree-bath-bomb-test/000000019",
+      "absrel_glass": 0.5155,
+      "absrel_opaque": 0.0083
+    },
+    {
+      "image": "synthetic-test/glass-round-potion-test/000000077",
+      "absrel_glass": 0.4639,
+      "absrel_opaque": 0.186
+    },
+    {
+      "image": "synthetic-test/glass-round-potion-test/000000001",
+      "absrel_glass": 0.3757,
+      "absrel_opaque": 0.008
+    }
+  ],
+  "best_glass": [
+    {
+      "image": "synthetic-val/flower-bath-bomb-val/000000051",
+      "absrel_glass": 0.006,
+      "absrel_opaque": 0.0078
+    },
+    {
+      "image": "synthetic-val/heart-bath-bomb-val/000000078",
+      "absrel_glass": 0.0067,
+      "absrel_opaque": 0.0111
+    },
+    {
+      "image": "real-test/d435/000000010",
+      "absrel_glass": 0.0069,
+      "absrel_opaque": 0.0157
+    },
+    {
+      "image": "synthetic-val/flower-bath-bomb-val/000000087",
+      "absrel_glass": 0.0078,
+      "absrel_opaque": 0.008
+    },
+    {
+      "image": "synthetic-val/stemless-plastic-champagne-glass-val/000000073",
+      "absrel_glass": 0.0095,
+      "absrel_opaque": 0.0103
+    }
+  ]
+}

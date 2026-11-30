@@ -1,7 +1,6 @@
 # data & outputs: never in git
 data/
 checkpoints/
-outputs/
 runs/
 wandb/
 mlruns/
@@ -35,3 +34,12 @@ cleargrasp-dataset-test-val/
 
 # third-party clone: install with `git clone https://github.com/facebookresearch/vggt && pip install -e vggt`
 vggt/
+
+# outputs: ignore everything except the small result tables the README cites
+outputs/*
+!outputs/cleargrasp_eval/
+outputs/cleargrasp_eval/*
+!outputs/cleargrasp_eval/per_image.csv
+!outputs/cleargrasp_eval/summary.csv
+!outputs/cleargrasp_eval/summary.md
+!outputs/cleargrasp_eval/facts.json

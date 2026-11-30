@@ -31,6 +31,25 @@ def num(v):
         return np.nan
 
 
+def markdown_table(table):
+    """README table: per subset, then Real / Synthetic / All."""
+    f3 = lambda v: "–" if not np.isfinite(v) else f"{v:.3f}"
+    pc = lambda v: "–" if not np.isfinite(v) else f"{100 * v:.0f}%"
+    head = ("| Subset | n | AbsRel opaque | AbsRel glass | δ<1.05 glass | δ<1.10 glass "
+            "| δ<1.25 glass | AUSE opaque | AUSE glass | Sensor missed (glass) |\n"
+            "|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|\n")
+    names = {"real": "**Real**", "synthetic": "**Synthetic**", "ALL": "**All**"}
+    lines = []
+    for t in table:
+        g = t["group"]
+        if "/" not in g and g not in names:      # skip the split-level rows
+            continue
+        lines.append(f'| {names.get(g, g)} | {t["n"]} | {f3(t["absrel_opaque"])} | {f3(t["absrel_glass"])} '
+                     f'| {f3(t["glass_d105"])} | {f3(t["glass_d110"])} | {f3(t["delta_glass"])} '
+                     f'| {f3(t["ause_opaque"])} | {f3(t["ause_glass"])} | {pc(t["sensor_missing_glass"])} |')
+    return head + "\n".join(lines) + "\n"
+
+
 def main():
     d = Path(OUTPUT_ROOT) / "cleargrasp_eval"
     with open(d / "per_image.csv", newline="") as f:
@@ -80,8 +99,9 @@ def main():
         "best_glass": pick(rank[:5]),
     }
     (d / "facts.json").write_text(json.dumps(facts, indent=2))
+    (d / "summary.md").write_text(markdown_table(table), encoding="utf-8")
 
-    show = ["absrel_opaque", "absrel_glass", "delta_glass", "glass_d105", "glass_d110",
+    show =["absrel_opaque", "absrel_glass", "delta_glass", "glass_d105", "glass_d110",
             "ause_opaque", "ause_glass", "sensor_missing_glass", "cleargrasp_glass_absrel"]
     print(f'{"group":52s} {"n":>4s} ' + " ".join(f"{c[:13]:>13s}" for c in show))
     for line in table:
