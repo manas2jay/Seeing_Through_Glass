@@ -214,6 +214,10 @@ The VGGT entry is copied from the [official VGGT repository](https://github.com/
 
 Thanks to the VGGT authors for releasing code and weights, and to the ClearGrasp authors for the dataset.
 
+## License
+
+The code in this repository is released under the [MIT License](LICENSE). VGGT and the ClearGrasp dataset are distributed under their own licenses; see their repositories.
+
 ## Author
 
 Manas Jain · manas2jay@gmail.com · GitHub [@manas2jay](https://github.com/manas2jay)
