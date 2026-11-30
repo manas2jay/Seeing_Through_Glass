@@ -26,3 +26,12 @@ Thumbs.db
 .idea/misc.xml
 .idea/*.iml
 .idea/shelf/
+# datasets & archives (download separately, see README / src/paths.py)
+cleargrasp-dataset-test-val/
+*.tar
+*.tar.gz
+*.zip
+*.npz
+
+# third-party clone: install with `git clone https://github.com/facebookresearch/vggt && pip install -e vggt`
+vggt/
